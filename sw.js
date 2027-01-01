@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{
   if(q.mode==='navigate'){
     // มีเน็ตใช้รุ่นล่าสุด ถ้าเน็ตช้าเกิน 3 วินาทีหรือไม่มีเน็ตใช้รุ่นในเครื่อง
     e.respondWith((async()=>{const c=await caches.open(C),old=await c.match('./');
-      const net=fetch(q).then(r=>{if(r.ok&&!r.redirected)e.waitUntil(c.put('./',r.clone()));return r.ok||!old?r:old});
+      const net=fetch(q.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>{if(r.ok&&!r.redirected)e.waitUntil(c.put('./',r.clone()));return r.ok||!old?r:old});
       if(!old)return net;
       return Promise.race([net.catch(()=>old),new Promise(r=>setTimeout(r,3000,old))])})());return}
   e.respondWith(caches.match(q).then(r=>r||fetch(q)))});

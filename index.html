@@ -76,6 +76,7 @@ header button{background:#ffffff24;color:#fff}header :focus-visible{outline-colo
 </div></header>
 
 <main class="w">
+<style>#acBar:has(~#v-car:not([hidden])){display:none!important}</style><div id="acBar" class="empty" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding:12px 14px" hidden><span style="flex:1 1 200px">เข้าสู่ระบบเพื่อไม่ให้ข้อมูลหายเมื่อเปลี่ยนเครื่อง</span><button class="go" data-login>เข้าสู่ระบบด้วย Google</button><button id="acHide" style="background:none">ไว้ก่อน</button></div>
 <style>
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px}
 .seg button{padding:6px 2px;background:none;font-size:15px}.seg button[aria-pressed=true]{background:var(--blue);color:var(--on);font-weight:600}
@@ -136,6 +137,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;b
 </section>
 
 <section class="view" id="v-car" hidden>
+<div class="tool" id="ac"><h2>บัญชี</h2>
+<div id="acOut"><p>เข้าสู่ระบบเพื่อเก็บข้อมูลไว้กับบัญชี Google ของคุณ เปลี่ยนเครื่องหรือเครื่องหายก็ยังอยู่ คนอื่นที่ใช้แอปมองไม่เห็นข้อมูลของคุณ</p><div class="row" style="margin:14px 0 8px"><button class="go" data-login>เข้าสู่ระบบด้วย Google</button></div><p class="m">ไม่เข้าสู่ระบบก็ใช้ได้ทุกฟีเจอร์ <a href="privacy.html">ความเป็นส่วนตัว</a></p></div>
+<div id="acIn" hidden><p><b id="acMail" style="overflow-wrap:anywhere"></b><br><span class="m" id="acMsg" role="status"></span></p>
+<div id="acImp" class="res" style="margin-top:12px" hidden><p id="acImpT"></p><div class="row" style="margin-top:10px"><button class="go" id="acYes">ใช่ นำเข้าบัญชีนี้</button><button id="acNo" style="background:var(--bg)">ไม่ใช่</button></div></div>
+<div class="row" style="margin:14px 0 8px"><button id="acSync">ซิงก์ตอนนี้</button><button id="acExit">ออกจากระบบ</button><button id="acDel" class="bad">ลบบัญชีและข้อมูล</button></div><p class="m"><a href="privacy.html">ความเป็นส่วนตัว</a></p></div></div>
 <div class="two">
 <div class="tool"><h2>รถและเป้าหมาย</h2><div class="g" id="s1"></div></div>
 <div class="tool"><h2>ต้นทุนรถ</h2><p class="m">ช่องที่เป็น 0 จะไม่ถูกหักจากกำไร ค่างวดและประกันหารด้วยจำนวนวันที่วิ่งต่อเดือน แล้วหักเฉพาะวันที่ออกวิ่ง ต้องใส่วันที่วิ่งต่อเดือนด้วยจึงจะหักให้ เมื่อแก้ตัวเลข เดือนก่อน ๆ จะยังใช้ต้นทุนเดิม</p><div class="g" id="s2"></div></div>
@@ -146,7 +152,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;b
 </div>
 <div class="two">
 <div class="tool"><h2>แอปและช่องทางรับงาน</h2><label>คั่นแต่ละชื่อด้วยเครื่องหมายจุลภาค<input id="srcs"></label></div>
-<div class="tool"><h2>ข้อมูลของคุณ</h2><p class="m">ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งไปไหน ถ้าล้างเบราว์เซอร์หรือเปลี่ยนเครื่องข้อมูลจะหาย จึงควรสำรองไว้เป็นระยะ</p><p id="lastBk" class="m"></p>
+<div class="tool"><h2>ข้อมูลของคุณ</h2><p class="m">ถ้าไม่เข้าสู่ระบบ ข้อมูลอยู่ในเครื่องนี้เท่านั้นและจะหายเมื่อล้างเบราว์เซอร์ ถ้าเข้าสู่ระบบ ข้อมูลจะซิงก์กับบัญชีของคุณ ปุ่มลบทั้งหมดจะลบในทุกเครื่องที่ใช้บัญชีเดียวกันด้วย</p><p id="lastBk" class="m"></p>
 <div class="row"><button class="go" id="bk">สำรองข้อมูล</button><button id="rs">กู้คืนจากไฟล์</button><button id="csv">ส่งออก CSV</button><button id="wipe" class="bad">ลบทั้งหมด</button></div><input type="file" id="file" accept=".json,application/json" hidden><textarea id="dump" rows="5" readonly hidden aria-label="ข้อมูลสำรอง"></textarea></div>
 </div>
 <style>
@@ -173,6 +179,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;b
 <div id="toast" role="status" hidden></div>
 <nav id="tabs" aria-label="เมนูหลัก"><div></div></nav>
 
+<script>window.EV_SYNC=1</script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='ev-left-v1';
@@ -210,15 +217,24 @@ const clean=o=>{
   s.pr={};for(const k in i.pr||{})if(BR[k.split('|')[0]]&&num(i.pr[k]))s.pr[k]=num(i.pr[k]);
   s.tm=i.tm&&num(i.tm.st)?{st:num(i.tm.st),br:num(i.tm.br),bs:num(i.tm.bs)}:null;
   s.hist=(Array.isArray(i.hist)?i.hist:[]).filter(h=>h&&/^\d{4}-\d\d-01$/.test(h.to)).map(h=>Object.fromEntries([['to',h.to],...COST.map(c=>[c,num(h[c])])])).sort((a,b)=>a.to<b.to?-1:1);
-  const e=(Array.isArray(o?.e)?o.e:[]).filter(x=>x&&TYPES[x.t]&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:String(x.id||uid()),d:x.d,t:x.t,amt:num(x.amt),k:String(x.k??'').slice(0,40),kwh:num(x.kwh),km:num(x.km),min:num(x.min),trips:num(x.trips),note:String(x.note??'').slice(0,120),p:x.p==='on'||x.p==='off'?x.p:''}));
-  return{v:2,s,e}};
+  const e=(Array.isArray(o?.e)?o.e:[]).filter(x=>x&&TYPES[x.t]&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:String(x.id||uid()),d:x.d,t:x.t,amt:num(x.amt),k:String(x.k??'').slice(0,40),kwh:num(x.kwh),km:num(x.km),min:num(x.min),trips:num(x.trips),note:String(x.note??'').slice(0,120),p:x.p==='on'||x.p==='off'?x.p:'',u:num(x.u)}));
+  const x={};for(const i in o?.x||{}){const t=o.x[i];if(Array.isArray(t)&&/^\d{4}-\d\d-\d\d$/.test(t[0]))x[i]=[t[0],num(t[1])]}
+  return{v:2,s,e,x,su:num(o?.su)}};
 const today=()=>ymd(new Date(Date.now()-(db?.s.cut||0)*36e5));
 
 let db,demo=false,storeOK=true;
-const load=()=>{let r=null;try{r=localStorage.getItem(KEY)}catch{storeOK=false}
-  try{if(r){db=clean(JSON.parse(r));demo=false;return}}catch{}
-  db=clean({})};
-const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storeOK=false;toast('เครื่องนี้บันทึกข้อมูลไม่ได้ กรุณากดสำรองข้อมูลไว้')}};
+let acc='',last=new Map,lastS='';const K=()=>KEY+(acc?':'+acc:'');
+const bare=e=>JSON.stringify({...e,u:0});
+const snap=()=>{last=new Map(db.e.map(e=>[e.id,[bare(e),e.u,e.d]]));lastS=JSON.stringify(db.s)};
+const load=()=>{let r=null;try{r=localStorage.getItem(K())}catch{storeOK=false}
+  db=clean({});try{if(r)db=clean(JSON.parse(r))}catch{}snap()};
+const store=()=>{try{localStorage.setItem(K(),JSON.stringify(db));return true}catch{storeOK=false;return false}};
+// ประทับเวลาเฉพาะรายการที่เปลี่ยน เพื่อรวมข้อมูลจากหลายเครื่องได้
+const save=()=>{const n=Date.now(),ids=new Set;
+  for(const e of db.e){ids.add(e.id);const o=last.get(e.id);if(!o||o[0]!==bare(e)){e.u=Math.max(n,(o?o[1]:e.u||0)+1,(db.x[e.id]?.[1]||0)+1);delete db.x[e.id]}}
+  for(const[i,o]of last)if(!ids.has(i))db.x[i]=[o[2],Math.max(n,o[1]+1)];
+  if(JSON.stringify(db.s)!==lastS)db.su=Math.max(n,(db.su||0)+1);
+  snap();if(!store())toast('เครื่องนี้บันทึกข้อมูลไม่ได้ กรุณากดสำรองข้อมูลไว้');window.EV?.onSave?.()};
 const real=()=>{if(!demo)return;demo=false;db=clean({});day=null;mon=null};
 
 let tab='day',day=null,mon=null,type='inc',edit=null,pick={inc:null,chg:'off',exp:CATS[0],br:'pz1',p:null},tool='chg',cardOf='day',cardHide=false,tt;
@@ -454,12 +470,16 @@ $('file').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl
     toast('กู้คืน '+f(db.e.length)+' รายการแล้ว',()=>{db=pdb;demo=pd0;if(demo)try{localStorage.removeItem(KEY)}catch{}save();form();settings();draw()})}
   catch{toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอป')}};
 $('wipe').onclick=()=>{const o=db,w=demo;demo=false;db=clean({});edit=null;day=null;save();form();settings();draw();toast('ลบทั้งหมดแล้ว',()=>{db=o;demo=w;if(w)try{localStorage.removeItem(KEY)}catch{}save();form();settings();draw()})};
-addEventListener('storage',e=>{if(e.key===KEY){load();edit=null;form();settings();draw()}});
+addEventListener('storage',e=>{if(e.key===K()){load();edit=null;form();settings();draw()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)head()});
 
+const redraw=()=>{if(edit&&!db.e.some(x=>x.id===edit)){edit=null;form()}if(!$('v-car').contains(document.activeElement)||!/INPUT|SELECT/.test(document.activeElement.tagName))settings();draw()};
+window.EV={KEY,clean,toast,get db(){return db},get uid(){return acc},
+  replace(n){db=clean(n);snap();store();redraw()},
+  use(u){acc=u;try{u?localStorage.setItem('ev-left-uid',u):localStorage.removeItem('ev-left-uid')}catch{}load();edit=null;day=mon=null;form();settings();draw()}};
 /* boot */
 const IDS=['fAmt','fKwh','fPr','fTrips','fNote','fOdo','fKm','fH','fM','qPer',...CI];
-const start=d=>{load();d=d||{};
+const start=d=>{if(window.EV_SYNC)try{acc=localStorage.getItem('ev-left-uid')||''}catch{}load();d=d||{};
   if(IC[d.tab])tab=d.tab;if(TYPES[d.type])type=d.type;if(d.day)day=d.day;if(d.mon)mon=d.mon;if(d.pick)pick={...pick,...d.pick};if(TOOLS[d.tool])tool=d.tool;if(d.edit&&db.e.some(x=>x.id===d.edit))edit=d.edit;
   $('cUse').value=db.s.use||'';try{const c=JSON.parse(localStorage.getItem(CK)||'{}');for(const i of CI)if(typeof c[i]==='string')$(i).value=c[i]}catch{}form();settings();
   if(d.f)for(const i of IDS)if($(i)&&d.f[i]!=null)$(i).value=d.f[i];
@@ -486,6 +506,73 @@ addEventListener('appinstalled',()=>{$('insGo').hidden=true;how('ติดตั
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offl').textContent='พร้อมใช้งานออฟไลน์แล้ว เปิดได้แม้ไม่มีเน็ต').catch(()=>$('offl').textContent='เตรียมออฟไลน์ไม่สำเร็จ ลองเปิดใหม่ตอนมีเน็ต');
 else $('offl').textContent='เบราว์เซอร์นี้หรือที่อยู่เว็บนี้ใช้งานออฟไลน์ไม่ได้';
 document.addEventListener('submit',()=>{navigator.storage?.persist?.().catch(()=>{})},{once:true});
+}
+</script>
+<script>
+{
+// แต่ละบัญชีมีที่เก็บในเครื่องแยกกัน และซิงก์เฉพาะเดือนที่เปลี่ยน
+const $=i=>document.getElementById(i),EV=window.EV,SK='ev-left-sync:',NO='ev-left-noimport:';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+':'+s.length};
+const parse=s=>{try{return JSON.parse(s)||{}}catch{return{}}};
+const ord=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
+const pack=(k,e,x)=>{const c=EV.clean({v:2,e,x});const m={},t={};
+  for(const i in c.x)if(c.x[i][0].startsWith(k))t[i]=c.x[i];
+  for(const y of c.e){if(!y.d.startsWith(k))continue;const o=m[y.id];if(!o||y.u>o.u||(y.u===o.u&&JSON.stringify(y)>JSON.stringify(o)))m[y.id]=y}
+  for(const i in t)if(m[i]){if(m[i].u>t[i][1])delete t[i];else delete m[i]}
+  return JSON.stringify({e:Object.values(m).sort(ord),x:Object.fromEntries(Object.entries(t).sort((a,b)=>a[0]<b[0]?-1:1))})};
+const local=k=>pack(k,EV.db.e,EV.db.x);
+const merge=(k,a,b)=>{const p=parse(a),q=parse(b),x={...p.x};for(const i in q.x||{})if(!x[i]||q.x[i][1]>x[i][1])x[i]=q.x[i];return pack(k,[...(p.e||[]),...(q.e||[])],x)};
+const setLocal=j=>JSON.stringify({s:EV.db.s,u:EV.db.su});
+let F=null,user=null,busy=false,again=false,timer,msg='';
+const st=()=>{const o=parse(ls.get(SK+user.uid));return{since:o.since||0,base:o.base||{}}};
+const keys=()=>new Set([...EV.db.e.map(x=>x.d.slice(0,7)),...Object.values(EV.db.x).map(x=>x[0].slice(0,7))]);
+const dirty=b=>{const r=[...new Set([...keys(),...Object.keys(b).filter(k=>k!=='settings')])].filter(k=>hash(local(k))!==b[k]);if(EV.db.su&&hash(setLocal())!==b.settings)r.push('settings');return r};
+const put=(k,j)=>{const d=EV.db;
+  if(k==='settings'){const o=parse(j);if((o.u||0)>d.su)EV.replace({...d,s:o.s,su:o.u});return}
+  const m=parse(merge(k,local(k),j)),x={};for(const i in d.x)if(!d.x[i][0].startsWith(k))x[i]=d.x[i];
+  const n={...d,e:[...d.e.filter(y=>!y.d.startsWith(k)),...m.e],x:{...x,...m.x}};
+  if(local(k)!==JSON.stringify(m))EV.replace(n)};
+const say=t=>{msg=t;ui()};
+const run=async()=>{
+  if(!F||!user)return;if(busy){again=true;return}
+  if(!navigator.onLine){say('ไม่มีเน็ต จดต่อได้ จะซิงก์เมื่อมีเน็ต');return}
+  busy=true;const uid=user.uid,same=()=>user&&user.uid===uid&&EV.uid===uid;say('กำลังซิงก์');
+  try{const s=st();
+    for(const r of await F.pull(uid,s.since)){if(!same())return;if(r.k!=='settings'&&!/^\d{4}-\d\d$/.test(r.k))continue;put(r.k,r.j);s.base[r.k]=hash(r.j);s.since=Math.max(s.since,r.t)}
+    for(const k of dirty(s.base)){
+      const j=await F.tx(uid,k,old=>{if(k!=='settings')return old===null?local(k):merge(k,old,local(k));return old!==null&&(parse(old).u||0)>EV.db.su?old:setLocal()});
+      if(!same())return;put(k,j);s.base[k]=hash(j)}
+    ls.set(SK+uid,JSON.stringify(s));say('ซิงก์แล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.')
+  }catch(e){console.warn('sync',e?.code||e);say(e?.code==='resource-exhausted'?'วันนี้ระบบซิงก์เต็มโควตา ข้อมูลยังอยู่ในเครื่อง จะลองใหม่ภายหลัง':'ซิงก์ไม่สำเร็จ ข้อมูลยังอยู่ในเครื่อง จะลองใหม่เอง')}
+  finally{busy=false;if(again){again=false;soon()}}};
+const soon=()=>{clearTimeout(timer);timer=setTimeout(run,2500)};
+const guest=()=>{const g=parse(ls.get(EV.KEY));return Array.isArray(g.e)&&g.e.length?g:null};
+const ui=()=>{
+  const inn=!!(user||EV.uid);$('acIn').hidden=!inn;$('acOut').hidden=inn;$('acBar').hidden=inn||!!ls.get('ev-left-bar');
+  $('acMail').textContent=user?user.email:inn?'กำลังเชื่อมต่อบัญชี':'';$('acMsg').textContent=msg;
+  const g=user&&!ls.get(NO+user.uid)&&guest();$('acImp').hidden=!g;if(g)$('acImpT').textContent='เครื่องนี้มี '+g.e.length+' รายการที่จดไว้ก่อนเข้าสู่ระบบ เป็นของคุณไหม'};
+const twice=(b,t,fn)=>{let o=null;b.onclick=()=>{if(o===null){o=b.textContent;b.textContent=t;setTimeout(()=>{if(o!==null){b.textContent=o;o=null}},6000)}else{b.textContent=o;o=null;fn()}}};
+const login=async()=>{
+  if(/Line\/|FBAN|FBAV|Instagram|TikTok|musical_ly/i.test(navigator.userAgent)){EV.toast('Google ไม่ให้เข้าสู่ระบบในแอปนี้ ให้เปิดหน้านี้ใน Chrome หรือ Safari');return}
+  if(!F){EV.toast('ต้องมีเน็ตเพื่อเข้าสู่ระบบครั้งแรก');boot();return}
+  try{await F.signIn()}catch(e){const c=e?.code||'';if(!/popup-closed|cancelled-popup/.test(c))EV.toast(/popup-blocked/.test(c)?'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน ให้อนุญาตป๊อปอัปแล้วลองใหม่':'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง');console.warn('login',c)}};
+const leave=async()=>{const uid=EV.uid;if(!uid)return;ls.del(SK+uid);ls.del(EV.KEY+':'+uid);user=null;EV.use('');msg='';try{await F?.out()}catch{}ui()};
+document.querySelectorAll('[data-login]').forEach(b=>b.onclick=login);
+$('acHide').onclick=()=>{ls.set('ev-left-bar','1');ui()};
+$('acSync').onclick=run;
+let force=false;
+$('acExit').onclick=async()=>{if(!user){leave();return}await run();if(!force&&dirty(st().base).length){force=true;setTimeout(()=>force=false,8000);EV.toast('ยังมีข้อมูลที่ไม่ได้ซิงก์ กดออกอีกครั้งถ้ายอมให้ข้อมูลนั้นหาย');return}force=false;await leave();EV.toast('ออกจากระบบแล้ว ข้อมูลในบัญชียังอยู่')};
+$('acYes').onclick=()=>{const g=EV.clean(guest()||{}),d=EV.db,h=new Set(d.e.map(x=>x.id)),n=Date.now();EV.replace({...d,e:[...d.e,...g.e.filter(x=>!h.has(x.id)).map(x=>({...x,u:n}))],s:d.su?d.s:g.s,su:d.su||n});ls.del(EV.KEY);ui();run();EV.toast('นำเข้าบัญชีแล้ว '+g.e.length+' รายการ')};
+$('acNo').onclick=()=>{ls.set(NO+user.uid,'1');ui()};
+twice($('acDel'),'กดอีกครั้งเพื่อลบถาวร',async()=>{if(!user||!navigator.onLine){EV.toast('ต้องมีเน็ตและเข้าสู่ระบบก่อน');return}
+  const uid=user.uid;try{await F.reauth();busy=true;await F.wipe(uid);await F.removeUser();await leave();EV.toast('ลบบัญชีและข้อมูลในระบบแล้ว')}catch(e){console.warn('delete',e?.code||e);EV.toast('ลบไม่สำเร็จ ลองใหม่อีกครั้ง')}finally{busy=false}});
+const boot=async()=>{try{F=window.__fakeFB||await import('./fb.js')}catch{F=null;return}
+  F.onAuth(u=>{user=u;if(u){if(EV.uid!==u.uid)EV.use(u.uid);run()}else if(EV.uid){EV.use('');msg=''}ui()})};
+EV.onSave=()=>{if(user)soon();ui()};
+addEventListener('online',()=>{if(F)run();else boot()});
+document.addEventListener('visibilitychange',()=>{if(user)document.hidden?(clearTimeout(timer),dirty(st().base).length&&run()):run()});
+ui();boot();
 }
 </script>
 </body>

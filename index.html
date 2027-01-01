@@ -65,10 +65,7 @@ header button{background:#ffffff24;color:#fff}header :focus-visible{outline-colo
 #goal{margin-top:10px;font-weight:500}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .figs b{display:block;font-size:22px;line-height:1.2}.figs span{font-size:14px;color:#e0e4ff}
-#demo{background:var(--lime);color:#11163a}#demo .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:8px}
-#demo button{background:#11163a;color:#fff}#demo[hidden]{display:none}
 </style>
-<div id="demo" hidden><div class="w"><span>ตัวเลขที่เห็นเป็นตัวอย่าง จดรายการแรกแล้วตัวอย่างจะหายไปเอง</span><button id="clearDemo">เริ่มจดของฉัน</button></div></div>
 <header><div class="w">
 <div class="top"><h1>ชาร์จแล้วเหลือ</h1><div class="nav"><button id="prev" aria-label="ก่อนหน้า">‹</button><span id="when"></span><button id="next" aria-label="ถัดไป">›</button></div></div>
 <div id="hero"><p id="lab">กำไรสุทธิ</p>
@@ -128,22 +125,22 @@ header button{background:#ffffff24;color:#fff}header :focus-visible{outline-colo
 </style>
 <section class="view" id="v-calc" hidden>
 <div class="row chips" id="tk" role="group" aria-label="เลือกเครื่องมือ"></div>
-<div class="two" id="k-chg"><div class="tool"><h2>ชาร์จรอบนี้ที่ไหนถูก</h2><div id="nowQ" class="now"></div><div class="g"><label>แบตทั้งลูก (kWh)<input id="qBat" inputmode="decimal" value="60" ></label><label>ตอนนี้เหลือ (%)<input id="qFrom" inputmode="decimal" value="20" ></label><label>ชาร์จถึง (%)<input id="qTo" inputmode="decimal" value="80" ></label><label>ช่วงเวลา<select id="qPer"><option value="">ตามเวลาตอนนี้</option><option value="off">Off-Peak</option><option value="on">On-Peak</option></select></label></div><p class="m">ราคาสถานีรวบรวมเมื่อ 1 ม.ค. 2570 จาก PostToday และ EV-Roads ราคาที่มี * ไม่ทราบวันที่อัปเดต ตรวจในแอปของสถานีก่อนชาร์จ เมื่อคุณจดราคาจริง แอปจะจำราคานั้นไว้แทน</p></div><div class="n" id="qRes"></div></div>
-<div class="two" id="k-mon"><div class="tool"><h2>ค่าไฟทั้งเดือน</h2><div class="g"><label>วิ่งเดือนละ (กม.)<input id="cKm" inputmode="decimal" value="4000" ></label><label>รถกินไฟ (kWh/100 กม.)<input id="cUse" inputmode="decimal" value="" ></label><label>ราคาน้ำมัน (บาท/ลิตร)<input id="cOil" inputmode="decimal" value="" placeholder="ใส่ราคาวันนี้"></label><label>รถน้ำมันวิ่งได้ (กม./ลิตร)<input id="cKml" inputmode="decimal" value="" placeholder="เช่น 14"></label></div><p class="m">ใส่ราคาน้ำมันเพื่อเทียบกับรถน้ำมัน เป็นค่าพลังงานอย่างเดียว</p></div><div id="cRes" class="n"></div></div>
-<div class="two" id="k-job"><div class="tool"><h2>งานนี้รับดีไหม</h2><p class="m">ใส่เงินที่ได้จริงหลังหักค่าคอมของแอป</p><div class="g"><label>ค่างาน (บาท)<input id="jAmt" inputmode="decimal" value="180" ></label><label>เวลารวม (นาที)<input id="jMin" inputmode="decimal" value="45" ></label><label>ไปรับ (กม.)<input id="jPick" inputmode="decimal" value="3" ></label><label>ไปส่ง (กม.)<input id="jKm" inputmode="decimal" value="14" ></label></div></div><div class="res n" id="jRes" aria-live="polite"></div></div>
-<div class="two" id="k-quo"><div class="tool"><h2>ตั้งราคางานเหมา</h2><div class="g"><label>ระยะทางเที่ยวเดียว (กม.)<input id="oKm" inputmode="decimal" value="120" ></label><label>ขากลับ<select id="oBack"><option value="2">คิดขากลับด้วย</option><option value="1">เที่ยวเดียว</option></select></label><label>ทางด่วน ที่จอด (บาท)<input id="oToll" inputmode="decimal" value="0" ></label><label>เวลารวม รวมรอ (นาที)<input id="oMin" inputmode="decimal" value="240" ></label><label>อยากได้กำไร (บาท)<input id="oWant" inputmode="decimal" value="800" ></label></div></div><div><div class="res n" id="oRes" aria-live="polite"></div><button id="oCopy" style="margin-top:12px">คัดลอกข้อความเสนอราคา</button></div></div>
-<div class="two" id="k-goal"><div class="tool"><h2>เดือนนี้ต้องวิ่งเท่าไร</h2><p class="m">ใส่ค่าใช้จ่ายส่วนตัวต่อเดือน ไม่ต้องใส่ค่ารถและค่าไฟรถ เพราะแอปหักจากกำไรให้แล้ว</p><div class="g"><label>บ้านหรือค่าเช่า<input id="gA" inputmode="decimal" value="" placeholder="0"></label><label>อาหารและครอบครัว<input id="gB" inputmode="decimal" value="" placeholder="0"></label><label>บิลและหนี้<input id="gC" inputmode="decimal" value="" placeholder="0"></label><label>เงินเก็บ<input id="gD" inputmode="decimal" value="" placeholder="0"></label><label>วันหยุดต่อเดือน<input id="gOff" inputmode="decimal" value="4" ></label></div></div><div><div class="res n" id="gRes" aria-live="polite"></div><button id="gUse" style="margin-top:12px">ใช้เป็นเป้าของแอป</button></div></div>
-<div class="two" id="k-tou"><div class="tool"><h2>เปลี่ยนเป็นมิเตอร์ TOU คุ้มไหม</h2><p class="m">TOU ทำให้ไฟกลางคืนถูกลง แต่ไฟกลางวันวันธรรมดาแพงขึ้น จึงต้องคิดไฟทั้งบ้านรวมกัน</p><div class="g"><label>ชาร์จรถที่บ้าน (หน่วย/เดือน)<input id="tEv" inputmode="decimal" value="500" ></label><label>ไฟส่วนอื่นของบ้าน (หน่วย/เดือน)<input id="tHome" inputmode="decimal" value="350" ></label><label>ไฟบ้านที่ใช้ จ.–ศ. 09:00–22:00 (%)<input id="tPk" inputmode="decimal" value="45" ></label><label>ค่าเปลี่ยนมิเตอร์ (บาท)<input id="tFee" inputmode="decimal" value="3531" ></label></div></div><div><div class="res n" id="tRes" aria-live="polite"></div><p class="m" style="margin-top:12px">ค่าเปลี่ยนมิเตอร์ 3,531 บาท คือราคา กฟภ. 1 เฟส รวม VAT ตามที่ Future Home Thailand รายงาน ควรเช็กกับการไฟฟ้าในพื้นที่ก่อน ผลนี้คิดไฟมิเตอร์ปกติราคาเดียว จึงเป็นค่าประมาณ</p></div></div>
+<div class="two" id="k-chg"><div class="tool"><h2>ชาร์จรอบนี้ที่ไหนถูก</h2><div id="nowQ" class="now"></div><div class="g"><label>แบตทั้งลูก (kWh)<input id="qBat" inputmode="decimal" value="" placeholder="0"></label><label>ตอนนี้เหลือ (%)<input id="qFrom" inputmode="decimal" value="" placeholder="0"></label><label>ชาร์จถึง (%)<input id="qTo" inputmode="decimal" value="" placeholder="0"></label><label>ช่วงเวลา<select id="qPer"><option value="">ตามเวลาตอนนี้</option><option value="off">Off-Peak</option><option value="on">On-Peak</option></select></label></div><p class="m">ราคาสถานีรวบรวมเมื่อ 1 ม.ค. 2570 จาก PostToday และ EV-Roads ราคาที่มี * ไม่ทราบวันที่อัปเดต ตรวจในแอปของสถานีก่อนชาร์จ เมื่อคุณจดราคาจริง แอปจะจำราคานั้นไว้แทน</p></div><div class="n" id="qRes"></div></div>
+<div class="two" id="k-mon"><div class="tool"><h2>ค่าไฟทั้งเดือน</h2><div class="g"><label>วิ่งเดือนละ (กม.)<input id="cKm" inputmode="decimal" value="" placeholder="0"></label><label>รถกินไฟ (kWh/100 กม.)<input id="cUse" inputmode="decimal" value="" ></label><label>ราคาน้ำมัน (บาท/ลิตร)<input id="cOil" inputmode="decimal" value="" placeholder="ใส่ราคาวันนี้"></label><label>รถน้ำมันวิ่งได้ (กม./ลิตร)<input id="cKml" inputmode="decimal" value="" placeholder="เช่น 14"></label></div><p class="m">ใส่ราคาน้ำมันเพื่อเทียบกับรถน้ำมัน เป็นค่าพลังงานอย่างเดียว</p></div><div id="cRes" class="n"></div></div>
+<div class="two" id="k-job"><div class="tool"><h2>งานนี้รับดีไหม</h2><p class="m">ใส่เงินที่ได้จริงหลังหักค่าคอมของแอป</p><div class="g"><label>ค่างาน (บาท)<input id="jAmt" inputmode="decimal" value="" placeholder="0"></label><label>เวลารวม (นาที)<input id="jMin" inputmode="decimal" value="" placeholder="0"></label><label>ไปรับ (กม.)<input id="jPick" inputmode="decimal" value="" placeholder="0"></label><label>ไปส่ง (กม.)<input id="jKm" inputmode="decimal" value="" placeholder="0"></label></div></div><div class="res n" id="jRes" aria-live="polite"></div></div>
+<div class="two" id="k-quo"><div class="tool"><h2>ตั้งราคางานเหมา</h2><div class="g"><label>ระยะทางเที่ยวเดียว (กม.)<input id="oKm" inputmode="decimal" value="" placeholder="0"></label><label>ขากลับ<select id="oBack"><option value="2">คิดขากลับด้วย</option><option value="1">เที่ยวเดียว</option></select></label><label>ทางด่วน ที่จอด (บาท)<input id="oToll" inputmode="decimal" value="" placeholder="0"></label><label>เวลารวม รวมรอ (นาที)<input id="oMin" inputmode="decimal" value="" placeholder="0"></label><label>อยากได้กำไร (บาท)<input id="oWant" inputmode="decimal" value="" placeholder="0"></label></div></div><div><div class="res n" id="oRes" aria-live="polite"></div><button id="oCopy" style="margin-top:12px">คัดลอกข้อความเสนอราคา</button></div></div>
+<div class="two" id="k-goal"><div class="tool"><h2>เดือนนี้ต้องวิ่งเท่าไร</h2><p class="m">ใส่ค่าใช้จ่ายส่วนตัวต่อเดือน ไม่ต้องใส่ค่ารถและค่าไฟรถ เพราะแอปหักจากกำไรให้แล้ว</p><div class="g"><label>บ้านหรือค่าเช่า<input id="gA" inputmode="decimal" value="" placeholder="0"></label><label>อาหารและครอบครัว<input id="gB" inputmode="decimal" value="" placeholder="0"></label><label>บิลและหนี้<input id="gC" inputmode="decimal" value="" placeholder="0"></label><label>เงินเก็บ<input id="gD" inputmode="decimal" value="" placeholder="0"></label><label>วันหยุดต่อเดือน<input id="gOff" inputmode="decimal" value="" placeholder="0"></label></div></div><div><div class="res n" id="gRes" aria-live="polite"></div><button id="gUse" style="margin-top:12px">ใช้เป็นเป้าของแอป</button></div></div>
+<div class="two" id="k-tou"><div class="tool"><h2>เปลี่ยนเป็นมิเตอร์ TOU คุ้มไหม</h2><p class="m">TOU ทำให้ไฟกลางคืนถูกลง แต่ไฟกลางวันวันธรรมดาแพงขึ้น จึงต้องคิดไฟทั้งบ้านรวมกัน</p><div class="g"><label>ชาร์จรถที่บ้าน (หน่วย/เดือน)<input id="tEv" inputmode="decimal" value="" placeholder="0"></label><label>ไฟส่วนอื่นของบ้าน (หน่วย/เดือน)<input id="tHome" inputmode="decimal" value="" placeholder="0"></label><label>ไฟบ้านที่ใช้ จ.–ศ. 09:00–22:00 (%)<input id="tPk" inputmode="decimal" value="" placeholder="0"></label><label>ค่าเปลี่ยนมิเตอร์ (บาท)<input id="tFee" inputmode="decimal" value="" placeholder="0"></label></div></div><div><div class="res n" id="tRes" aria-live="polite"></div><p class="m" style="margin-top:12px">ค่าเปลี่ยนมิเตอร์ 3,531 บาท คือราคา กฟภ. 1 เฟส รวม VAT ตามที่ Future Home Thailand รายงาน ควรเช็กกับการไฟฟ้าในพื้นที่ก่อน ผลนี้คิดไฟมิเตอร์ปกติราคาเดียว จึงเป็นค่าประมาณ</p></div></div>
 <div class="two" id="k-tax"><div class="tool"><h2>เตรียมภาษีคนขับ</h2><div class="g"><label>ปีภาษี<select id="xY"></select></label><label>ค่าคอมที่แอปหักทั้งปี (บาท)<input id="xCom" inputmode="decimal" value="" placeholder="0"></label></div><p class="m">ถ้าจดเฉพาะเงินหลังหักค่าคอม ให้ใส่ยอดค่าคอม เพราะรายได้ที่ใช้ยื่นคือยอดก่อนหัก</p><p class="m">กรมสรรพากรให้งานขนส่งหรือรับจ้างด้วยยานพาหนะหักเหมาได้ 60% หรือหักตามจริงเมื่อมีหลักฐาน <a href="https://www.rd.go.th/2375.html">ดูประกาศ</a> ตัวเลขนี้ไว้เตรียมตัว ไม่ใช่เอกสารยื่นภาษี ควรยืนยันกับสรรพากรหรือผู้ทำบัญชี</p></div><div class="n" id="xRes"></div></div>
 </section>
 
 <section class="view" id="v-car" hidden>
 <div class="two">
 <div class="tool"><h2>รถและเป้าหมาย</h2><div class="g" id="s1"></div></div>
-<div class="tool"><h2>ต้นทุนรถ</h2><p class="m">ช่องที่เป็น 0 จะไม่ถูกหักจากกำไร ค่างวดและประกันหารด้วยจำนวนวันที่วิ่งต่อเดือน แล้วหักเฉพาะวันที่ออกวิ่ง เมื่อแก้ตัวเลข เดือนก่อน ๆ จะยังใช้ต้นทุนเดิม</p><div class="g" id="s2"></div></div>
+<div class="tool"><h2>ต้นทุนรถ</h2><p class="m">ช่องที่เป็น 0 จะไม่ถูกหักจากกำไร ค่างวดและประกันหารด้วยจำนวนวันที่วิ่งต่อเดือน แล้วหักเฉพาะวันที่ออกวิ่ง ต้องใส่วันที่วิ่งต่อเดือนด้วยจึงจะหักให้ เมื่อแก้ตัวเลข เดือนก่อน ๆ จะยังใช้ต้นทุนเดิม</p><div class="g" id="s2"></div></div>
 </div>
 <div class="two">
-<div class="tool"><h2>ราคาไฟต่อหน่วย</h2><div class="g" id="s3"></div><p class="m">ค่าเริ่มต้นเป็นราคาโดยประมาณรวม VAT: ไฟบ้านงวด ก.ย.–ธ.ค. 2569 จาก Future Home Thailand และสถานีจากราคา EV Station PluZ เครื่อง 40–180 kW ที่ใช้ตั้งแต่ 1 ก.ย. 2569 ราคาเปลี่ยนได้ตามงวดและสาขา ให้แก้เป็นราคาที่จ่ายจริง</p></div>
+<div class="tool"><h2>ราคาไฟต่อหน่วย</h2><div class="g" id="s3"></div><p class="m">กรอกราคาที่จ่ายจริงจากบิล ตัวอย่างอ้างอิงงวด ก.ย.–ธ.ค. 2569 รวม VAT โดยประมาณ: TOU กลางคืน 3.00 กลางวัน 6.38 มิเตอร์ปกติหน่วยที่ 401 ขึ้นไป 4.90</p></div>
 <div class="tool"><h2>กันลืม</h2><div class="g" id="s4"></div><h3>ดูแลตามเลขไมล์</h3><div class="g" id="s5"></div><div id="rem"></div></div>
 </div>
 <div class="two">
@@ -188,7 +185,7 @@ const shift=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const th=(s,o)=>pd(s).toLocaleDateString('th-TH',o);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-const DEF={name:'',goal:1000,use:16,loss:10,cut:0,wd:26,pay:0,ins:0,tax:0,wear:0,mode:'cash',off:3,norm:4.9,peak:6.38,dcoff:6.1,dcpk:7.4,dIns:'',dTax:'',dSvc:'',odo:0,t1l:0,t1e:0,t2l:0,t2e:0,t3l:0,t3e:0,tel:'',srcs:['Grab','Bolt','LINE MAN','inDrive','มิเตอร์','เงินสด','ทิป'],bk:''};
+const DEF={name:'',goal:0,use:0,loss:0,cut:0,wd:0,pay:0,ins:0,tax:0,wear:0,mode:'cash',off:0,norm:0,peak:0,dcoff:0,dcpk:0,dIns:'',dTax:'',dSvc:'',odo:0,t1l:0,t1e:0,t2l:0,t2e:0,t3l:0,t3e:0,tel:'',srcs:['Grab','Bolt','LINE MAN','inDrive','มิเตอร์','เงินสด','ทิป'],bk:''};
 const COST=['pay','ins','tax','wear','wd'];
 const BR={pv1:['PEA VOLTA ต่ำกว่า 50 kW',5.9,4.9],pv2:['PEA VOLTA 50–299 kW',6.9,5.9],pv3:['PEA VOLTA 300 kW ขึ้นไป',7.9,6.9],pz1:['PluZ 40–180 kW',7.4,6.1],pz2:['PluZ 180–200 kW',7.7,6.4],pz3:['PluZ 240–480 kW',7.9,6.6],ea:['EA Anywhere (เริ่มต้น)',7.08,7.08],mea:['MEA EV',7.5,7.5,1],elex:['EleX by EGAT',7.5,7.5,1],alt:['Altervim',7.5,7.5,1],rev:['ReverSharger',8,8,1],mg:['MG Super Charge 120 kW',7.5,6.5,1],win:['WinCharge',7.7,6,1],gwm:['GWM G-Charge',7.7,7.7,1],gin:['GINKA',6.5,6.5,1],evo:['evolt',0,0],spk:['Spark EV',0,0],shg:['SHARGE',0,0],tes:['Tesla Supercharger',0,0]};
 const HOL=new Set('2027-01-01 2027-02-21 2027-04-06 2027-04-13 2027-04-14 2027-04-15 2027-05-01 2027-05-04 2027-05-20 2027-06-03 2027-07-18 2027-07-19 2027-07-28 2027-08-12 2027-10-13 2027-10-23 2027-12-05 2027-12-10 2027-12-31'.split(' '));
@@ -216,23 +213,10 @@ const clean=o=>{
   return{v:2,s,e}};
 const today=()=>ymd(new Date(Date.now()-(db?.s.cut||0)*36e5));
 
-const makeDemo=()=>{
-  const o=clean({s:{goal:1200,wear:.5,pay:9900}}),t=ymd(new Date());
-  const inc=[1680,1420,0,1890,2100,1560,1730,1380,1950,0,2240,1610,1480,1820];
-  inc.forEach((v,i)=>{const d=shift(t,-i);if(!v)return;
-    const a=Math.round(v*.5/10)*10,b=Math.round(v*.3/10)*10;
-    const p=x=>o.e.push(clean({e:[{id:uid(),d,...x}]}).e[0]);
-    p({t:'inc',k:'Grab',amt:a,trips:7});p({t:'inc',k:'Bolt',amt:b,trips:5});p({t:'inc',k:'เงินสด',amt:v-a-b,trips:2});
-    p({t:'drv',km:Math.round(v*.095),min:Math.round(v*.33)});
-    const dc=i%3===1,k=Math.round(v*.0166),on=i%6===4;
-    p({t:'chg',k:dc?'pz1':'off',p:on?'on':'off',kwh:k,amt:Math.round(k*(dc?on?7.4:6.1:on?6.38:3)*100)/100});
-    p({t:'exp',k:i%2?'อาหาร':'ทางด่วน',amt:i%2?90:75})});
-  return o};
-
 let db,demo=false,storeOK=true;
 const load=()=>{let r=null;try{r=localStorage.getItem(KEY)}catch{storeOK=false}
   try{if(r){db=clean(JSON.parse(r));demo=false;return}}catch{}
-  db=null;db=makeDemo();demo=true;if(new Date().getDate()<8)mon=shift(ymd(new Date()).slice(0,8)+'01',-1).slice(0,7)};
+  db=clean({})};
 const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storeOK=false;toast('เครื่องนี้บันทึกข้อมูลไม่ได้ กรุณากดสำรองข้อมูลไว้')}};
 const real=()=>{if(!demo)return;demo=false;db=clean({});day=null;mon=null};
 
@@ -243,7 +227,7 @@ const toast=(m,undo)=>{const t=$('toast');clearTimeout(tt);t.innerHTML='<span>'+
 const avg=()=>{let a=0,k=0;for(const x of db.e)if(x.t==='chg'&&x.kwh&&x.amt){a+=x.amt;k+=x.kwh}return k?a/k:db.s.off};
 const perKm=()=>db.s.use/100*(1+db.s.loss/100)*avg();
 const cfg=d=>db.s.hist.find(h=>d<h.to)||db.s;
-const fixDay=d=>{const c=cfg(d);return(c.pay+(c.ins+c.tax)/12)/(c.wd||26)};
+const fixDay=d=>{const c=cfg(d);return c.wd?(c.pay+(c.ins+c.tax)/12)/c.wd:0};
 const sum=es=>{const r={inc:0,chg:0,kwh:0,exp:0,km:0,min:0,trips:0,wear:0,fix:0},ds=new Set;
   for(const x of es){if(x.t==='inc'){r.inc+=x.amt;r.trips+=x.trips}if(x.t==='chg'){r.chg+=x.amt;r.kwh+=x.kwh}if(x.t==='exp')r.exp+=x.amt;if(x.t==='drv'){r.km+=x.km;r.min+=x.min;r.wear+=x.km*cfg(x.d).wear}if(x.t==='inc'||x.t==='drv')ds.add(x.d)}
   r.days=ds.size;r.el=db.s.mode==='km'?r.km*perKm():r.chg;for(const d of ds)r.fix+=fixDay(d);r.cash=r.inc-r.chg-r.exp;r.net=r.inc-r.el-r.exp-r.fix-r.wear;return r};
@@ -262,7 +246,7 @@ const head=()=>{
   $('bat').setAttribute('aria-label','ถึงเป้าแล้ว '+Math.round(p*100)+'%');
   $('goal').textContent=!goal?'ตั้งเป้ากำไรได้ที่แท็บรถของฉัน':r.net>=goal?'เต็มแล้ว เกินเป้า '+B(r.net-goal):'อีก '+B(goal-r.net)+' ถึงเป้า '+B(goal);
   $('figs').innerHTML=[['รายได้',B(r.inc)],['ค่าไฟ',B(r.el)],['วิ่ง',f(r.km)+' กม.']].map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
-  $('demo').hidden=!demo;const o=tab==='calc'||tab==='car';$('hero').hidden=o;document.querySelector('.nav').style.visibility=o?'hidden':'';document.querySelector('header').style.paddingBottom=o?'14px':''};
+  const o=tab==='calc'||tab==='car';$('hero').hidden=o;document.querySelector('.nav').style.visibility=o?'hidden':'';document.querySelector('header').style.paddingBottom=o?'14px':''};
 
 /* day */
 const chips=(a,cur,lab)=>'<div class="row chips" role="group" aria-label="'+lab+'">'+a.map(([v,n])=>'<button type="button" data-pick="'+esc(v)+'" aria-pressed="'+(v===cur)+'">'+esc(n)+'</button>').join('')+'</div>';
@@ -277,8 +261,8 @@ const form=fresh=>{
     h=chips(s.map(x=>[x,x]),pick.inc,'ช่องทาง')+I('fAmt','เงินที่ได้ (บาท)',v('amt'),'class="big" placeholder="0"')+quick([50,100,500])+'<div class="g">'+I('fTrips','จำนวนงาน (ไม่ใส่ก็ได้)',v('trips'))+'<label>หมายเหตุ<input id="fNote" maxlength="120" value="'+esc(v('note'))+'"></label></div>'}
   if(type==='chg'){const d=pd(curDay()),n=new Date;d.setHours(n.getHours());pick.p??=peak(d)?'on':'off';
     const P={off:PLACE.off,norm:PLACE.norm,st:'สถานี',other:PLACE.other};if(pick.chg[0]==='d')P[pick.chg]=PLACE[pick.chg];
-    const k=pick.chg==='st'?pick.br:pick.chg,pr=e&&!fresh&&e.kwh?(e.amt/e.kwh).toFixed(2):price(k,pick.p)||'',w=nowTxt();
-    h='<div class="now'+(w[0]?' pk':'')+'">'+w[1]+'</div>'+chips(Object.entries(P),pick.chg,'ที่ชาร์จ')+(pick.chg==='st'?'<label>ยี่ห้อตู้<select id="fBr">'+Object.entries(BR).map(([i,x])=>'<option value="'+i+'"'+(i===pick.br?' selected':'')+'>'+x[0]+'</option>').join('')+'</select></label>':'')+(pick.chg==='st'||k==='off'?'<div class="row chips" role="group" aria-label="ช่วงเวลา">'+[['off','Off-Peak'],['on','On-Peak']].map(x=>'<button type="button" data-per="'+x[0]+'" aria-pressed="'+(x[0]===pick.p)+'">'+x[1]+'</button>').join('')+'</div>':'')+'<div class="g">'+I('fKwh','ไฟที่ชาร์จ (หน่วย/kWh)',v('kwh'),'placeholder="0"')+I('fPr','ราคาต่อหน่วย (บาท)',pr,'placeholder="ใส่ราคาจริง"')+'</div>'+I('fAmt','จ่ายทั้งหมด (บาท)',v('amt'),'class="big" placeholder="คิดให้อัตโนมัติ"')}
+    const k=pick.chg==='st'?pick.br:pick.chg,pr=e&&!fresh&&e.kwh?(e.amt/e.kwh).toFixed(2):(BR[k]?db.s.pr[k+'|'+pick.p]:price(k,pick.p))||'',ref=!pr&&BR[k]?price(k,pick.p):0,w=nowTxt();
+    h='<div class="now'+(w[0]?' pk':'')+'">'+w[1]+'</div>'+chips(Object.entries(P),pick.chg,'ที่ชาร์จ')+(pick.chg==='st'?'<label>ยี่ห้อตู้<select id="fBr">'+Object.entries(BR).map(([i,x])=>'<option value="'+i+'"'+(i===pick.br?' selected':'')+'>'+x[0]+'</option>').join('')+'</select></label>':'')+(pick.chg==='st'||k==='off'?'<div class="row chips" role="group" aria-label="ช่วงเวลา">'+[['off','Off-Peak'],['on','On-Peak']].map(x=>'<button type="button" data-per="'+x[0]+'" aria-pressed="'+(x[0]===pick.p)+'">'+x[1]+'</button>').join('')+'</div>':'')+'<div class="g">'+I('fKwh','ไฟที่ชาร์จ (หน่วย/kWh)',v('kwh'),'placeholder="0"')+I('fPr','ราคาต่อหน่วย (บาท)',pr,'placeholder="0"')+'</div>'+(ref?'<button type="button" data-ref="'+ref+'">ใช้ราคาอ้างอิง '+f(ref,2)+' บาท/หน่วย</button>':'')+I('fAmt','จ่ายทั้งหมด (บาท)',v('amt'),'class="big" placeholder="0"')}
   if(type==='exp'){const c=[...CATS];if(e&&e.k&&!c.includes(e.k))c.push(e.k);
     h=chips(c.map(x=>[x,x]),pick.exp,'ประเภท')+I('fAmt','จ่ายไป (บาท)',v('amt'),'class="big" placeholder="0"')+quick([20,50,100])+'<label>หมายเหตุ<input id="fNote" maxlength="120" value="'+esc(v('note'))+'"></label>'}
   if(type==='drv')h=(e?'':I('fOdo','เลขไมล์ตอนนี้'+(db.s.odo?' (ครั้งก่อน '+f(db.s.odo)+')':' (ใส่ครั้งแรกเพื่อให้แอปจำ)'),'','placeholder="ไม่ใส่ก็ได้"'))+I('fKm','ระยะทางที่วิ่ง (กม.)',v('km'),'class="big" placeholder="0"')+'<div class="g">'+I('fH','ชั่วโมง',e&&e.min?Math.floor(e.min/60):'')+I('fM','นาที',e&&e.min?Math.round(e.min%60):'')+'</div><p class="m">จดเพิ่มได้หลายรอบ แอปจะรวมให้ทั้งวัน</p>';
@@ -345,31 +329,31 @@ const card=async()=>{
 
 /* calculators */
 const TOOLS={chg:'ชาร์จที่ไหน',job:'รับงานไหม',quo:'ตั้งราคางานเหมา',goal:'เป้าเดือน',mon:'ค่าไฟทั้งเดือน',tou:'มิเตอร์ TOU',tax:'ภาษี'};
-const CK='ev-left-calc';let quote='',gDay=0,gWd=0;
+const CK='ev-left-calc2';let quote='',gDay=0,gWd=0;
 const calc=()=>{
   for(const k in TOOLS)$('k-'+k).hidden=k!==tool;
   $('tk').innerHTML=Object.entries(TOOLS).map(x=>'<button data-tool="'+x[0]+'" aria-pressed="'+(x[0]===tool)+'">'+x[1]+'</button>').join('');
-  const s=db.s,v=i=>num($(i).value),L=1+s.loss/100,pkm=perKm()+s.wear;
+  const s=db.s,v=i=>num($(i).value),L=1+s.loss/100,pkm=perKm()+s.wear,miss=perKm()?'':'<p class="m">ยังไม่ได้รวมค่าไฟ ใส่อัตรากินไฟและราคาไฟที่แท็บรถของฉันก่อน</p>';
   const d=new Date;d.setDate(d.getDate()-30);const r=sum(db.e.filter(x=>x.d>=ymd(d))),base=r.min&&r.inc?(r.inc-r.km*pkm)/(r.min/60):0;
   {const w=nowTxt(),p=$('qPer').value||(w[0]?'on':'off'),k=v('qBat')*Math.max(0,Math.min(100,v('qTo'))-v('qFrom'))/100;
     $('nowQ').textContent=w[1];$('nowQ').className='now'+(w[0]?' pk':'');
-    const R=[['บ้าน TOU',price('off',p),L],['บ้าน มิเตอร์ปกติ',s.norm,L],...Object.entries(BR).filter(([i])=>price(i,p)).map(([i,x])=>[x[0]+(x[3]&&!s.pr[i+'|'+p]?' *':''),price(i,p),1])].map(x=>[x[0]+' ('+f(x[1],2)+')',k*x[1]*x[2]]).sort((a,b)=>a[1]-b[1]);
+    const R=[['บ้าน TOU',price('off',p),L],['บ้าน มิเตอร์ปกติ',s.norm,L]].filter(x=>x[1]).concat(Object.entries(BR).filter(([i])=>price(i,p)).map(([i,x])=>[x[0]+(x[3]&&!s.pr[i+'|'+p]?' *':''),price(i,p),1])).map(x=>[x[0]+' ('+f(x[1],2)+')',k*x[1]*x[2]]).sort((a,b)=>a[1]-b[1]);
     if(k)bars('qRes',R.map(x=>[...x,B(x[1])]),1);else $('qRes').innerHTML='<p class="empty">ใส่ขนาดแบตและเปอร์เซ็นต์ที่จะชาร์จ</p>';
     if(k)$('qRes').insertAdjacentHTML('afterbegin','<h3>เติม '+f(k,1)+' หน่วย ช่วง '+(p==='on'?'On-Peak':'Off-Peak')+'</h3>')}
   {const km=v('jPick')+v('jKm'),h=v('jMin')/60,cost=km*pkm,net=v('jAmt')-cost,ph=h?net/h:0;
-  $('jRes').innerHTML=h&&km?'<strong>'+(base?(ph>=base*1.05?'รับได้ ดีกว่าปกติ':ph>=base*.95?'พอ ๆ กับปกติ':'ต่ำกว่าที่เคยได้'):'เหลือ '+B(ph)+' ต่อชั่วโมง')+'</strong><p>งานนี้เหลือ '+B(net)+' หลังหักค่าไฟและค่าสึกหรอ '+B(cost)+(base?' คิดเป็น '+B(ph)+' ต่อชั่วโมง เทียบกับค่าเฉลี่ย 30 วันของคุณ '+B(base):'')+'</p><p class="m">ยังไม่หักค่างวดและทางด่วน</p>':'<p>ใส่ระยะทางและเวลาเพื่อดูผล</p>'}
+  $('jRes').innerHTML=h&&km?'<strong>'+(base?(ph>=base*1.05?'รับได้ ดีกว่าปกติ':ph>=base*.95?'พอ ๆ กับปกติ':'ต่ำกว่าที่เคยได้'):'เหลือ '+B(ph)+' ต่อชั่วโมง')+'</strong><p>งานนี้เหลือ '+B(net)+' หลังหักค่าไฟและค่าสึกหรอ '+B(cost)+(base?' คิดเป็น '+B(ph)+' ต่อชั่วโมง เทียบกับค่าเฉลี่ย 30 วันของคุณ '+B(base):'')+'</p><p class="m">ยังไม่หักค่างวดและทางด่วน</p>'+miss:'<p>ใส่ระยะทางและเวลาเพื่อดูผล</p>'}
   {const km=v('oKm')*+$('oBack').value,c=km*pkm+v('oToll'),q=Math.ceil((c+v('oWant'))/10)*10,h=v('oMin')/60,g=q-c;quote=km?'ค่าเดินทาง '+f(v('oKm'))+' กม. ราคาเหมา '+f(q)+' บาท รวมค่าไฟ'+(v('oToll')?' ทางด่วนและที่จอดแล้ว':'แล้ว ยังไม่รวมทางด่วนและที่จอด'):'';
-  $('oRes').innerHTML=km?'<strong>เสนอราคา '+B(q)+'</strong><p>ต้นทุน '+B(c)+' เหลือ '+B(g)+(h?' คิดเป็น '+B(g/h)+' ต่อชั่วโมง':'')+' และ '+B(g/km,2)+' ต่อ กม. ที่วิ่งจริง</p>'+(base&&h?'<p>'+(g/h>=base?'ดีกว่า':'ต่ำกว่า')+'ค่าเฉลี่ย 30 วันของคุณ '+B(base)+' ต่อชั่วโมง</p>':'')+'<p class="m">ยังไม่หักค่างวดรถ</p>':'<p>ใส่ระยะทางเพื่อดูราคา</p>'}
+  $('oRes').innerHTML=km?'<strong>เสนอราคา '+B(q)+'</strong><p>ต้นทุน '+B(c)+' เหลือ '+B(g)+(h?' คิดเป็น '+B(g/h)+' ต่อชั่วโมง':'')+' และ '+B(g/km,2)+' ต่อ กม. ที่วิ่งจริง</p>'+(base&&h?'<p>'+(g/h>=base?'ดีกว่า':'ต่ำกว่า')+'ค่าเฉลี่ย 30 วันของคุณ '+B(base)+' ต่อชั่วโมง</p>':'')+'<p class="m">ยังไม่หักค่างวดรถ</p>'+miss:'<p>ใส่ระยะทางเพื่อดูราคา</p>'}
   {const n=v('gA')+v('gB')+v('gC')+v('gD');gWd=Math.max(1,30-v('gOff'));gDay=Math.ceil(n/gWd/10)*10;const ph=r.min?r.net/(r.min/60):0;$('gUse').hidden=!n;
   $('gRes').innerHTML=n?'<strong>วันละ '+B(gDay)+'</strong><p>ต้องเหลือกำไรเดือนละ '+B(n)+' จากการวิ่ง '+gWd+' วัน</p>'+(ph>0?'<p>จากกำไรเฉลี่ย 30 วัน '+B(ph)+' ต่อชั่วโมง ต้องวิ่งราววันละ '+f(gDay/ph,1)+' ชม.'+(gDay/ph>12?' ซึ่งนานเกินไป ลองลดรายจ่ายหรือเลือกงานที่ได้ต่อชั่วโมงสูงขึ้น':'')+'</p>':''):'<p>ใส่ค่าใช้จ่ายเพื่อดูว่าต้องเหลือวันละเท่าไร</p>'}
-  {const k=v('cKm')*v('cUse')/100,rows=[['บ้าน TOU กลางคืน',s.off,L],['บ้าน มิเตอร์ปกติ',s.norm,L],['สถานี Off-Peak',s.dcoff,1],['สถานี On-Peak',s.dcpk,1]].map(x=>[x[0]+' ('+f(x[1],2)+')',k*x[1]*x[2]]);
+  {const k=v('cKm')*v('cUse')/100,rows=[['บ้าน TOU กลางคืน',s.off,L],['บ้าน มิเตอร์ปกติ',s.norm,L],['สถานี Off-Peak',s.dcoff,1],['สถานี On-Peak',s.dcpk,1]].filter(x=>x[1]&&k).map(x=>[x[0]+' ('+f(x[1],2)+')',k*x[1]*x[2]]);
   if(v('cOil')&&v('cKml'))rows.push(['รถน้ำมัน',v('cKm')/v('cKml')*v('cOil')]);
-  bars('cRes',rows.sort((a,b)=>a[1]-b[1]).map(x=>[...x,B(x[1])+'/เดือน']),1)}
+  if(!v('cKm')||!rows.length)$('cRes').innerHTML='<p class="empty">ใส่ระยะทาง อัตรากินไฟ และราคาไฟที่แท็บรถของฉัน เพื่อดูผล</p>';else bars('cRes',rows.sort((a,b)=>a[1]-b[1]).map(x=>[...x,B(x[1])+'/เดือน']),1)}
   {const pk=Math.min(100,v('tPk'))/100,hp=v('tHome')*pk,ho=v('tHome')-hp,sv=(v('tEv')+ho)*(s.norm-s.off)-hp*(s.peak-s.norm),fee=v('tFee');
-  $('tRes').innerHTML=sv>0?'<strong>ประหยัดราว '+B(sv)+'/เดือน</strong><p>'+(fee?'คืนทุนค่าเปลี่ยนมิเตอร์ใน '+f(Math.ceil(fee/sv))+' เดือน':'')+'</p>':'<strong>ยังไม่คุ้ม</strong><p>ค่าไฟรวมจะเพิ่มราว '+B(-sv)+'/เดือน เพราะบ้านใช้ไฟกลางวันมาก</p>'}
+  $('tRes').innerHTML=!v('tEv')||!s.off||!s.norm||!s.peak?'<p>ใส่หน่วยไฟที่ชาร์จ และราคาไฟบ้านทั้ง 3 ช่องที่แท็บรถของฉัน เพื่อดูผล</p>':sv>0?'<strong>ประหยัดราว '+B(sv)+'/เดือน</strong><p>'+(fee?'คืนทุนค่าเปลี่ยนมิเตอร์ใน '+f(Math.ceil(fee/sv))+' เดือน':'')+'</p>':'<strong>ยังไม่คุ้ม</strong><p>ค่าไฟรวมจะเพิ่มราว '+B(-sv)+'/เดือน เพราะบ้านใช้ไฟกลางวันมาก</p>'}
   {const ys=[...new Set([today().slice(0,4),...db.e.map(x=>x.d.slice(0,4))])].sort().reverse(),o=$('xY').value;$('xY').innerHTML=ys.map(y=>'<option value="'+y+'">'+(+y+543)+'</option>').join('');$('xY').value=ys.includes(o)?o:ys[0];
   const y=$('xY').value,z=sum(db.e.filter(x=>x.d.startsWith(y))),h1=sum(db.e.filter(x=>x.d>=y+'-01'&&x.d<y+'-07')).inc,G=z.inc+v('xCom'),act=z.chg+z.exp+v('xCom'),flat=G*.6;
-  $('xRes').innerHTML='<div class="res"><strong>'+(flat>=act?'หักเหมา 60% ได้มากกว่า':'หักตามจริงได้มากกว่า')+'</strong><p>ต่างกัน '+B(Math.abs(flat-act))+' จากรายการที่จดไว้</p></div><div class="brk"><p><span>รายได้ก่อนหัก</span><span>'+B(G)+'</span></p><p><span>หักเหมา 60%</span><span>'+B(flat)+'</span></p><p><span>ค่าไฟ รายจ่าย ค่าคอมที่จดไว้</span><span>'+B(act)+'</span></p><p><span>เหลือก่อนหักลดหย่อน</span><span>'+B(G-Math.max(flat,act))+'</span></p></div><p style="margin-top:14px">รายได้ ม.ค.–มิ.ย. ที่จดไว้ '+B(h1)+' ถ้าเป็นคนโสดและเกิน 60,000 บาท ต้องยื่น ภ.ง.ด.94 ภายในเดือนกันยายน แล้วยื่น ภ.ง.ด.90 ภายในเดือนมีนาคมปีถัดไป</p>'}};
+  $('xRes').innerHTML=!G?'<p class="empty">ยังไม่มีรายได้ของปีนี้</p>':'<div class="res"><strong>'+(flat>=act?'หักเหมา 60% ได้มากกว่า':'หักตามจริงได้มากกว่า')+'</strong><p>ต่างกัน '+B(Math.abs(flat-act))+' จากรายการที่จดไว้</p></div><div class="brk"><p><span>รายได้ก่อนหัก</span><span>'+B(G)+'</span></p><p><span>หักเหมา 60%</span><span>'+B(flat)+'</span></p><p><span>ค่าไฟ รายจ่าย ค่าคอมที่จดไว้</span><span>'+B(act)+'</span></p><p><span>เหลือก่อนหักลดหย่อน</span><span>'+B(G-Math.max(flat,act))+'</span></p></div><p style="margin-top:14px">รายได้ ม.ค.–มิ.ย. ที่จดไว้ '+B(h1)+' ถ้าเป็นคนโสดและเกิน 60,000 บาท ต้องยื่น ภ.ง.ด.94 ภายในเดือนกันยายน แล้วยื่น ภ.ง.ด.90 ภายในเดือนมีนาคมปีถัดไป</p>'}};
 
 /* settings */
 const S={s1:[['name','ชื่อรถ','text'],['goal','เป้ากำไรต่อวัน (บาท)'],['use','กินไฟ (kWh/100 กม.)'],['loss','ไฟสูญเสียตอนชาร์จบ้าน (%)'],['wd','วันที่วิ่งต่อเดือน'],['cut','ตัดรอบวันตอน','sel',[0,1,2,3,4,5,6].map(h=>[h,h?'ตี '+h:'เที่ยงคืน'])]],
@@ -407,6 +391,7 @@ document.addEventListener('click',ev=>{
   if(D.tab)go(D.tab);
   else if(D.type){type=D.type;if(!edit)pick.p=null;form()}
   else if(D.pick!=null){pick[type]=D.pick;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);if(type==='chg')reChg()}
+  else if(D.ref){$('fPr').value=D.ref;chgAmt()}
   else if(D.per){pick.p=D.per;reChg()}
   else if(D.tool){tool=D.tool;calc()}
   else if(D.tm)shiftTm(D.tm)
@@ -418,8 +403,7 @@ document.addEventListener('click',ev=>{
   else if(b.id==='cancel'){edit=null;form()}
   else if(b.id==='prev'||b.id==='next'){const n=b.id==='prev'?-1:1;
     if(tab==='sum'){const[y,m]=curMon().split('-').map(Number),x=ymd(new Date(y,m-1+n,1)).slice(0,7);mon=x===today().slice(0,7)?null:x}
-    else{const x=shift(curDay(),n);day=x===today()?null:x;if(edit){edit=null;form()}}draw()}
-  else if(b.id==='clearDemo'){real();save();edit=null;form();settings();go('day');toast('พร้อมแล้ว เริ่มจดได้เลย')}});
+    else{const x=shift(curDay(),n);day=x===today()?null:x;if(edit){edit=null;form()}}draw()}});
 const reChg=()=>{const k=$('fKwh').value;form(1);$('fKwh').value=k;if(k)chgAmt()};
 const shiftTm=a=>{const n=Date.now();if(a==='go'){if(demo){real();settings()}db.s.tm={st:n,br:0,bs:0};edit=null}
   const t=db.s.tm;if(!t)return;
@@ -444,8 +428,9 @@ document.addEventListener('change',e=>{if(e.target.id==='fBr'){pick.br=e.target.
   if(k||e.target.id==='srcs'){const v=e.target.value,w=demo;real();
     if(COST.includes(k)){const to=today().slice(0,8)+'01';if(COST.some(c=>c!=='wd'&&db.s[c])&&!db.s.hist.some(h=>h.to===to)&&db.e.some(x=>x.d<to))db.s.hist.push(Object.fromEntries([['to',to],...COST.map(c=>[c,db.s[c]])]))}
     if(k)db.s[k]=typeof DEF[k]==='number'?num(v):v;else{const a=v.split(/[,，]/).map(x=>x.trim().slice(0,30)).filter(Boolean);if(a.length)db.s.srcs=a}
-    db=clean(db);save();if(k==='use')$('cUse').value=db.s.use;if(w)settings();form();draw();toast('บันทึกแล้ว')}});
+    db=clean(db);save();if(k==='use')$('cUse').value=db.s.use||'';if(w)settings();form();draw();toast('บันทึกแล้ว')}});
 const CI=['qBat','qFrom','qTo','cKm','cUse','cOil','cKml','jAmt','jMin','jPick','jKm','oKm','oBack','oToll','oMin','oWant','gA','gB','gC','gD','gOff','tEv','tHome','tPk','tFee','xCom'];
+document.addEventListener('focusin',e=>{if(e.target.inputMode==='decimal'&&e.target.value==='0')e.target.select()});
 $('v-calc').addEventListener('input',()=>{calc();try{localStorage.setItem(CK,JSON.stringify(Object.fromEntries(CI.map(i=>[i,$(i).value]))))}catch{}});
 $('oCopy').onclick=async()=>toast(quote&&await copy(quote)?'คัดลอกแล้ว':'คัดลอกไม่ได้ในเบราว์เซอร์นี้');
 $('gUse').onclick=()=>{const w=demo;real();db.s.goal=gDay;db.s.wd=gWd;save();settings();if(w)form();draw();toast('ตั้งเป้าวันละ '+B(gDay)+' แล้ว')};
@@ -473,7 +458,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)head()});
 const IDS=['fAmt','fKwh','fPr','fTrips','fNote','fOdo','fKm','fH','fM','qPer',...CI];
 const start=d=>{load();d=d||{};
   if(IC[d.tab])tab=d.tab;if(TYPES[d.type])type=d.type;if(d.day)day=d.day;if(d.mon)mon=d.mon;if(d.pick)pick={...pick,...d.pick};if(TOOLS[d.tool])tool=d.tool;if(d.edit&&db.e.some(x=>x.id===d.edit))edit=d.edit;
-  $('cUse').value=db.s.use;try{const c=JSON.parse(localStorage.getItem(CK)||'{}');for(const i of CI)if(typeof c[i]==='string')$(i).value=c[i]}catch{}form();settings();
+  $('cUse').value=db.s.use||'';try{const c=JSON.parse(localStorage.getItem(CK)||'{}');for(const i of CI)if(typeof c[i]==='string')$(i).value=c[i]}catch{}form();settings();
   if(d.f)for(const i of IDS)if($(i)&&d.f[i]!=null)$(i).value=d.f[i];
   draw();if(!storeOK)toast('เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล ข้อมูลจะหายเมื่อปิดหน้า')};
 const hot=window.claude?.hot;

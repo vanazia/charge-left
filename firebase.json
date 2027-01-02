@@ -8,7 +8,10 @@
    "_headers",
    "**/.*",
    ".git/**",
-   "**/node_modules/**"
+   "**/node_modules/**",
+   ".github/**",
+   "prices.json",
+   "update-prices.mjs"
   ],
   "headers": [
    {
